@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /api/
+
+Sitemap: https://falkenbeast.in/sitemap.xml
+Sitemap: https://falkenbeast.in/traintrack/sitemap.xml

@@ -1,0 +1,183 @@
+@import "tailwindcss";
+
+:root {
+  --bg-primary: #050711;
+  --bg-secondary: #0a0e1b;
+  --surface-glass: rgba(10, 14, 27, 0.72);
+  --surface-elevated: rgba(14, 20, 38, 0.8);
+  --border-subtle: rgba(245, 247, 255, 0.08);
+  --border-strong: rgba(245, 247, 255, 0.16);
+  --accent-cyan: #00d9ff;
+  --accent-blue: #168bff;
+  --accent-white: #f5f7ff;
+  --accent-magenta: #ff2b72;
+  --text-primary: #f5f7ff;
+  --text-secondary: #a8b2cf;
+  --text-muted: #7682a4;
+  --font-display: 'Space Grotesk', 'Inter', system-ui, -apple-system, sans-serif;
+  --font-body: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+@layer base {
+  html {
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    font-family: var(--font-body);
+    scroll-behavior: smooth;
+    overflow-x: clip;
+  }
+
+  body {
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    overflow-x: clip;
+    min-height: 100svh;
+    font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+  }
+
+  code,
+  kbd,
+  pre,
+  .font-mono-tech {
+    font-family: var(--font-mono);
+  }
+
+  .font-display {
+    font-family: var(--font-display);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent-cyan);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+}
+
+/* Restrained signature utilities */
+.signature-gradient-text {
+  background: linear-gradient(96deg, #00d9ff 0%, #f5f7ff 48%, #ff2b72 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.signature-accent-line {
+  background: linear-gradient(90deg, #00d9ff 0%, #168bff 34%, #f5f7ff 52%, #ff2b72 100%);
+}
+
+.glass-surface {
+  background: var(--surface-glass);
+  border: 1px solid var(--border-subtle);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.glass-surface-strong {
+  background: rgba(8, 12, 24, 0.86);
+  border: 1px solid var(--border-strong);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+.glass-card {
+  background: linear-gradient(
+    180deg,
+    rgba(13, 18, 34, 0.78) 0%,
+    rgba(8, 11, 22, 0.88) 100%
+  );
+  border: 1px solid rgba(245, 247, 255, 0.08);
+  transition: border-color 240ms ease, transform 240ms ease, box-shadow 240ms ease;
+}
+
+.glass-card:hover {
+  border-color: rgba(245, 247, 255, 0.16);
+}
+
+.bg-grid-subtle {
+  background-image:
+    linear-gradient(to right, rgba(245, 247, 255, 0.028) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(245, 247, 255, 0.028) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+/* Custom subtle scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #050711;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(168, 178, 207, 0.22);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 217, 255, 0.42);
+}
+
+/* Subtle hero status pulse */
+@keyframes status-pulse {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.45;
+    transform: scale(0.88);
+  }
+}
+
+.status-dot-pulse {
+  animation: status-pulse 2.6s ease-in-out infinite;
+}
+
+/* Skip link for keyboard accessibility */
+.skip-link {
+  position: fixed;
+  top: 12px;
+  left: 12px;
+  z-index: 100;
+  padding: 10px 16px;
+  background: #00d9ff;
+  color: #050711;
+  font-weight: 600;
+  font-size: 14px;
+  border-radius: 8px;
+  transform: translateY(-160%);
+  transition: transform 180ms ease;
+}
+
+.skip-link:focus {
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .status-dot-pulse {
+    animation: none;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
