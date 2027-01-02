@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { AnimatePresence, motion } from 'framer-motion';
+import { AnimatePresence, motion, useScroll, useSpring } from 'framer-motion';
 import { Menu, X } from 'lucide-react';
 import { SITE_CONFIG } from '../../config/site';
 import { useActiveSection } from '../../hooks/useActiveSection';
@@ -12,6 +12,12 @@ export const Navbar: React.FC = () => {
   const prefersReduced = usePrefersReducedMotion();
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const { scrollYProgress } = useScroll();
+  const navProgress = useSpring(scrollYProgress, {
+    stiffness: 260,
+    damping: 32,
+    restDelta: 0.001,
+  });
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 36);
@@ -49,12 +55,19 @@ export const Navbar: React.FC = () => {
 
       <nav
         aria-label="Primary navigation"
-        className={`mx-auto flex max-w-6xl items-center justify-between rounded-2xl px-4 py-2.5 transition-all duration-300 sm:px-5 ${
+        className={`relative mx-auto flex max-w-6xl items-center justify-between overflow-hidden rounded-2xl px-4 py-2.5 transition-all duration-300 sm:px-5 ${
           scrolled
             ? 'glass-surface-strong border-[#C8C8C8]/14 shadow-[0_18px_48px_-20px_rgba(0,0,0,0.92)]'
             : 'border border-transparent bg-transparent'
         }`}
       >
+        {scrolled ? (
+          <motion.span
+            style={{ scaleX: prefersReduced ? scrollYProgress : navProgress }}
+            className="pointer-events-none absolute inset-x-0 bottom-0 h-[1.5px] origin-left signature-accent-line opacity-85"
+            aria-hidden="true"
+          />
+        ) : null}
         {/* Minimal brand monogram */}
         <a
           href="#home"

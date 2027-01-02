@@ -1,4 +1,5 @@
-import React from 'react';
+import React, { useRef } from 'react';
+import { motion, useScroll, useTransform } from 'framer-motion';
 import {
   Gamepad2,
   Music,
@@ -9,6 +10,7 @@ import {
   MapPin,
 } from 'lucide-react';
 import { Reveal } from '../animations/Reveal';
+import { SpotlightCard } from '../animations/SpotlightCard';
 import { SectionHeading } from '../ui/SectionHeading';
 import { FalkenbeastLabsBrand } from '../brand/FalkenbeastLabsBrand';
 import { SITE_CONFIG } from '../../config/site';
@@ -33,8 +35,16 @@ function BeyondIcon({
 }
 
 export const AboutSection: React.FC = () => {
+  const sectionRef = useRef<HTMLElement | null>(null);
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ['start end', 'end start'],
+  });
+  const sideParallaxY = useTransform(scrollYProgress, [0, 1], [18, -18]);
+
   return (
     <section
+      ref={sectionRef}
       id="about"
       aria-labelledby="about-heading"
       className="relative scroll-mt-24 px-4 py-24 sm:px-8 sm:py-32"
@@ -53,12 +63,12 @@ export const AboutSection: React.FC = () => {
         <div className="mt-12 grid gap-6 lg:grid-cols-12 lg:gap-8">
           {/* Narrative & domains card */}
           <Reveal className="lg:col-span-7" delay={0.06}>
-            <div className="glass-surface-strong relative flex h-full flex-col justify-between overflow-hidden rounded-2xl p-6 sm:p-9">
+            <SpotlightCard className="glass-surface-strong corner-ticks flex h-full flex-col justify-between overflow-hidden rounded-2xl p-6 sm:p-9">
               <div
-                className="pointer-events-none absolute inset-x-0 top-0 h-px crimson-rule opacity-75"
+                className="pointer-events-none absolute inset-x-0 top-0 h-px crimson-rule opacity-80"
                 aria-hidden="true"
               />
-              <div className="space-y-4 text-[15px] leading-[1.82] text-[#B8B8B8] sm:text-base">
+              <div className="relative z-10 space-y-4 text-[15px] leading-[1.82] text-[#B8B8B8] sm:text-base">
                 {SITE_CONFIG.aboutParagraphs.map((paragraph, index) => (
                   <p
                     key={index}
@@ -73,7 +83,7 @@ export const AboutSection: React.FC = () => {
                 ))}
               </div>
 
-              <div className="mt-8 border-t border-[#C8C8C8]/10 pt-6">
+              <div className="relative z-10 mt-8 border-t border-[#C8C8C8]/10 pt-6">
                 <p className="mb-3.5 text-[11px] font-medium uppercase tracking-[0.2em] text-[#8A8A8A] font-mono-tech">
                   Areas I&apos;ve Explored
                 </p>
@@ -88,70 +98,81 @@ export const AboutSection: React.FC = () => {
                   ))}
                 </ul>
               </div>
-            </div>
+            </SpotlightCard>
           </Reveal>
 
-          {/* Right column: Studio Identity + Minimal Education + Open To */}
-          <Reveal className="flex flex-col gap-5 lg:col-span-5" delay={0.12}>
-            {/* Falkenbeast Labs integrated studio identity card */}
-            <div className="glass-surface-strong relative overflow-hidden rounded-2xl p-6 sm:p-7">
-              <div
-                className="pointer-events-none absolute inset-x-0 top-0 h-[2px] signature-accent-line opacity-90"
-                aria-hidden="true"
-              />
-              <p className="mb-4 text-[10.5px] font-medium uppercase tracking-[0.22em] text-[#FF3030] font-mono-tech">
-                Studio Affiliation
-              </p>
+          {/* Right column: subtle scroll-parallax stack */}
+          <motion.div
+            style={{ y: sideParallaxY }}
+            className="flex flex-col gap-5 lg:col-span-5"
+          >
+            <Reveal delay={0.1}>
+              <SpotlightCard className="glass-surface-strong relative overflow-hidden rounded-2xl p-6 sm:p-7">
+                <div
+                  className="pointer-events-none absolute inset-x-0 top-0 h-[2px] signature-accent-line opacity-95"
+                  aria-hidden="true"
+                />
+                <div className="relative z-10">
+                  <p className="mb-4 text-[10.5px] font-medium uppercase tracking-[0.22em] text-[#FF3030] font-mono-tech">
+                    Studio Affiliation
+                  </p>
 
-              <FalkenbeastLabsBrand variant="full" />
+                  <FalkenbeastLabsBrand variant="full" />
 
-              <p className="mt-4 text-sm leading-relaxed text-[#B2B2B2]">
-                My independent digital products studio under which selected software—including{' '}
-                <span className="font-medium text-[#EEEEEE]">TrainTrack</span> and{' '}
-                <span className="font-medium text-[#EEEEEE]">TraKacc</span>—is designed and built.
-              </p>
+                  <p className="mt-4 text-sm leading-relaxed text-[#B2B2B2]">
+                    My independent digital products studio under which selected software—including{' '}
+                    <span className="font-medium text-[#EEEEEE]">TrainTrack</span> and{' '}
+                    <span className="font-medium text-[#EEEEEE]">TraKacc</span>—is designed and
+                    built.
+                  </p>
 
-              <div className="mt-5 flex items-center gap-2 border-t border-[#C8C8C8]/10 pt-4 text-xs text-[#9A9A9A]">
-                <MapPin className="h-3.5 w-3.5 text-[#C8102E]" aria-hidden="true" />
-                <span>Based in {SITE_CONFIG.location}</span>
+                  <div className="mt-5 flex items-center gap-2 border-t border-[#C8C8C8]/10 pt-4 text-xs text-[#9A9A9A]">
+                    <MapPin className="h-3.5 w-3.5 text-[#C8102E]" aria-hidden="true" />
+                    <span>Based in {SITE_CONFIG.location}</span>
+                  </div>
+                </div>
+              </SpotlightCard>
+            </Reveal>
+
+            <Reveal delay={0.14}>
+              <SpotlightCard className="glass-card rounded-2xl p-6">
+                <div className="relative z-10">
+                  <div className="mb-3 flex items-center gap-2 text-[11px] font-medium uppercase tracking-[0.18em] text-[#C8C8C8] font-mono-tech">
+                    <GraduationCap className="h-4 w-4 text-[#C8102E]" aria-hidden="true" />
+                    <span>Education</span>
+                  </div>
+                  <h3 className="text-lg font-semibold text-[#EEEEEE]">
+                    {SITE_CONFIG.education.field}
+                  </h3>
+                  <p className="mt-1 text-sm font-medium text-[#C8C8C8]">
+                    {SITE_CONFIG.education.degree}
+                  </p>
+                  <p className="mt-1 text-sm text-[#8A8A8A]">
+                    {SITE_CONFIG.education.institution}
+                  </p>
+                </div>
+              </SpotlightCard>
+            </Reveal>
+
+            <Reveal delay={0.18}>
+              <div className="rounded-2xl border border-[#C8102E]/28 bg-[#0C0C0C]/90 p-5 backdrop-blur-md">
+                <p className="text-[11px] font-medium uppercase tracking-[0.2em] text-[#EEEEEE] font-mono-tech">
+                  Open To
+                </p>
+                <ul
+                  className="mt-3 flex flex-wrap gap-x-4 gap-y-1.5 text-xs text-[#B8B8B8] sm:text-sm"
+                  role="list"
+                >
+                  {SITE_CONFIG.availability.map((item) => (
+                    <li key={item} className="inline-flex items-center gap-1.5">
+                      <span className="h-1 w-1 rounded-full bg-[#C8102E]" aria-hidden="true" />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
               </div>
-            </div>
-
-            {/* Minimal Education card (no CGPA/marks) */}
-            <div className="glass-card rounded-2xl p-6">
-              <div className="mb-3 flex items-center gap-2 text-[11px] font-medium uppercase tracking-[0.18em] text-[#C8C8C8] font-mono-tech">
-                <GraduationCap className="h-4 w-4 text-[#C8102E]" aria-hidden="true" />
-                <span>Education</span>
-              </div>
-              <h3 className="text-lg font-semibold text-[#EEEEEE]">
-                {SITE_CONFIG.education.field}
-              </h3>
-              <p className="mt-1 text-sm font-medium text-[#C8C8C8]">
-                {SITE_CONFIG.education.degree}
-              </p>
-              <p className="mt-1 text-sm text-[#8A8A8A]">
-                {SITE_CONFIG.education.institution}
-              </p>
-            </div>
-
-            {/* Availability */}
-            <div className="rounded-2xl border border-[#C8102E]/25 bg-[#0C0C0C]/90 p-5 backdrop-blur-md">
-              <p className="text-[11px] font-medium uppercase tracking-[0.2em] text-[#EEEEEE] font-mono-tech">
-                Open To
-              </p>
-              <ul
-                className="mt-3 flex flex-wrap gap-x-4 gap-y-1.5 text-xs text-[#B8B8B8] sm:text-sm"
-                role="list"
-              >
-                {SITE_CONFIG.availability.map((item) => (
-                  <li key={item} className="inline-flex items-center gap-1.5">
-                    <span className="h-1 w-1 rounded-full bg-[#C8102E]" aria-hidden="true" />
-                    <span>{item}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </Reveal>
+            </Reveal>
+          </motion.div>
         </div>
 
         {/* Beyond the Code */}
@@ -175,7 +196,7 @@ export const AboutSection: React.FC = () => {
               {SITE_CONFIG.beyondTheCode.map((item) => (
                 <div
                   key={item.title}
-                  className="group rounded-xl border border-[#C8C8C8]/10 bg-[#070707] p-4 transition-all duration-200 hover:-translate-y-0.5 hover:border-[#C8102E]/45"
+                  className="group rounded-xl border border-[#C8C8C8]/10 bg-[#070707] p-4 transition-all duration-200 hover:-translate-y-0.5 hover:border-[#C8102E]/48"
                 >
                   <div className="mb-3 inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[#C8C8C8]/12 bg-[#171717] transition-transform duration-200 group-hover:scale-105">
                     <BeyondIcon name={item.icon} />

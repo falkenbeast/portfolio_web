@@ -52,7 +52,7 @@ export const SITE_CONFIG: SiteConfig = {
   studioTagline: 'Independent digital products studio',
   location: 'Lucknow, India',
   academicStatus: 'Computer Science Undergraduate – Fourth Year',
-  email: 'arshayush21@gmail.com',
+  email: '31ayushsrivastava2005@gmail.com',
   domain: 'https://falkenbeast.in',
   canonicalUrl: 'https://falkenbeast.in/',
   heroTagline:

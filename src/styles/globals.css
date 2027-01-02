@@ -186,13 +186,138 @@
   transform: translateY(0);
 }
 
+/* Subtle architectural scan/signal animations */
+@keyframes signal-sweep {
+  0% {
+    transform: translateX(-100%);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.7;
+  }
+  80% {
+    opacity: 0.7;
+  }
+  100% {
+    transform: translateX(200%);
+    opacity: 0;
+  }
+}
+
+.signal-sweep {
+  animation: signal-sweep 5.5s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+@keyframes slow-rotate {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.slow-orbit {
+  animation: slow-rotate 58s linear infinite;
+}
+
+.slow-orbit-reverse {
+  animation: slow-rotate 74s linear infinite reverse;
+}
+
+/* Pointer-reactive spotlight card overlay (pure CSS vars, zero React re-renders) */
+.spotlight-surface {
+  position: relative;
+  --mx: 50%;
+  --my: 50%;
+  --spot-opacity: 0;
+}
+
+.spotlight-surface::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: var(--spot-opacity);
+  transition: opacity 280ms ease;
+  background: radial-gradient(
+    420px circle at var(--mx) var(--my),
+    rgba(200, 16, 46, 0.14),
+    rgba(88, 0, 22, 0.06) 42%,
+    transparent 72%
+  );
+  z-index: 1;
+}
+
+.spotlight-surface::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  pointer-events: none;
+  opacity: var(--spot-opacity);
+  transition: opacity 280ms ease;
+  background: radial-gradient(
+    280px circle at var(--mx) var(--my),
+    rgba(255, 48, 48, 0.45),
+    rgba(200, 16, 46, 0.22) 45%,
+    transparent 75%
+  );
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  z-index: 2;
+}
+
+/* Architectural bracket corners */
+.corner-ticks {
+  position: relative;
+}
+
+.corner-ticks::before,
+.corner-ticks::after {
+  content: '';
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  pointer-events: none;
+  border-color: rgba(200, 16, 46, 0.55);
+  z-index: 3;
+}
+
+.corner-ticks::before {
+  top: 10px;
+  left: 10px;
+  border-top: 1px solid;
+  border-left: 1px solid;
+}
+
+.corner-ticks::after {
+  bottom: 10px;
+  right: 10px;
+  border-bottom: 1px solid;
+  border-right: 1px solid;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
 
-  .status-dot-pulse {
+  .status-dot-pulse,
+  .signal-sweep,
+  .slow-orbit,
+  .slow-orbit-reverse {
     animation: none;
+  }
+
+  .spotlight-surface::before,
+  .spotlight-surface::after {
+    display: none;
   }
 
   *,

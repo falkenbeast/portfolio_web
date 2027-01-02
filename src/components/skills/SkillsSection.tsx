@@ -12,6 +12,7 @@ import {
   Grid,
 } from 'lucide-react';
 import { Reveal } from '../animations/Reveal';
+import { SpotlightCard } from '../animations/SpotlightCard';
 import { SectionHeading } from '../ui/SectionHeading';
 import {
   SKILL_CATEGORIES,
@@ -133,34 +134,36 @@ export const SkillsSection: React.FC = () => {
           {selected === 'all' ? (
             <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
               {SKILL_CATEGORIES.map((category) => (
-                <div
+                <SpotlightCard
                   key={category.id}
                   className={`glass-surface-strong flex flex-col rounded-2xl p-5 transition-transform duration-200 hover:-translate-y-0.5 ${accentBorderClass(category.accent)}`}
                 >
-                  <div className="flex items-center justify-between gap-2">
-                    <span
-                      className={`inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[#C8C8C8]/12 bg-[#070707] ${accentColorClass(category.accent)}`}
-                    >
-                      <CategoryIcon id={category.id} className="h-4 w-4" />
-                    </span>
-                    <span className="text-[11px] text-[#8A8A8A] font-mono-tech">
-                      {String(category.items.length).padStart(2, '0')}
-                    </span>
-                  </div>
-                  <h3 className="mt-4 text-base font-semibold text-[#EEEEEE]">
-                    {category.label}
-                  </h3>
-                  <ul className="mt-3 flex flex-wrap gap-1.5" role="list">
-                    {category.items.map((item) => (
-                      <li
-                        key={item.name}
-                        className="rounded-md border border-[#C8C8C8]/10 bg-[#070707] px-2.5 py-1 text-xs text-[#C8C8C8]"
+                  <div className="relative z-10">
+                    <div className="flex items-center justify-between gap-2">
+                      <span
+                        className={`inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[#C8C8C8]/12 bg-[#070707] ${accentColorClass(category.accent)}`}
                       >
-                        {item.name}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
+                        <CategoryIcon id={category.id} className="h-4 w-4" />
+                      </span>
+                      <span className="text-[11px] text-[#8A8A8A] font-mono-tech">
+                        {String(category.items.length).padStart(2, '0')}
+                      </span>
+                    </div>
+                    <h3 className="mt-4 text-base font-semibold text-[#EEEEEE]">
+                      {category.label}
+                    </h3>
+                    <ul className="mt-3 flex flex-wrap gap-1.5" role="list">
+                      {category.items.map((item) => (
+                        <li
+                          key={item.name}
+                          className="rounded-md border border-[#C8C8C8]/10 bg-[#070707] px-2.5 py-1 text-xs text-[#C8C8C8]"
+                        >
+                          {item.name}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                </SpotlightCard>
               ))}
             </div>
           ) : (
@@ -284,7 +287,7 @@ export const SkillsSection: React.FC = () => {
                       </div>
 
                       <div className="mt-8 flex flex-wrap items-center justify-between gap-2 border-t border-[#C8C8C8]/10 pt-4 text-xs text-[#8A8A8A] font-mono-tech">
-                        <span>domain://{activeCategory.id}</span>
+                        <span>ecosystem://falkenbeast/skills/{activeCategory.id}</span>
                         <span>{activeCategory.items.length} entries</span>
                       </div>
                     </motion.div>

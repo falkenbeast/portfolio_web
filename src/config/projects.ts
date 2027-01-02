@@ -230,6 +230,64 @@ export const FEATURED_PROJECTS: readonly ProjectItem[] = [
   },
 ];
 
+export interface StudioEcosystemItem {
+  id: string;
+  name: string;
+  tier: 'flagship' | 'planned-major' | 'product';
+  status: string;
+  category: string;
+  summary: string;
+  url?: string | null;
+  repoUrl?: string | null;
+}
+
+export const STUDIO_ECOSYSTEM: readonly StudioEcosystemItem[] = [
+  {
+    id: 'traintrack',
+    name: 'TrainTrack',
+    tier: 'flagship',
+    status: 'Completed Flagship Product · Live',
+    category: 'Web Platform · Geospatial',
+    summary:
+      'Indian Railways tracking and journey-information platform featuring network exploration, train search, station intelligence and travel tools.',
+    url: PROJECT_DESTINATIONS.traintrack,
+    repoUrl: PROJECT_REPOS.traintrack,
+  },
+  {
+    id: 'scamshield-india',
+    name: 'ScamShield India',
+    tier: 'planned-major',
+    status: 'Planned Major Project',
+    category: 'Digital Safety · Product Concept',
+    summary:
+      'A planned initiative focused on practical digital safety and scam-awareness tooling tailored for everyday users in India. Currently in concept planning.',
+    url: null,
+    repoUrl: null,
+  },
+  {
+    id: 'trakacc',
+    name: 'TraKacc',
+    tier: 'product',
+    status: 'In Active Development',
+    category: 'Android Application',
+    summary:
+      'Expense and subscription management app built with Kotlin, Jetpack Compose, Room and Firebase sync.',
+    url: PROJECT_DESTINATIONS.trakacc,
+    repoUrl: PROJECT_REPOS.trakacc,
+  },
+  {
+    id: 'autoq',
+    name: 'AutoQ',
+    tier: 'product',
+    status: 'Featured Project',
+    category: 'Data Intelligence · Full Stack',
+    summary:
+      'Software-based automotive quality intelligence platform combining FastAPI, SQLite, Scikit-learn and interactive visual analytics.',
+    url: PROJECT_DESTINATIONS.autoq,
+    repoUrl: PROJECT_REPOS.autoq,
+  },
+];
+
 export const MORE_EXPERIMENTS: readonly SmallExperiment[] = [
   {
     id: 'moodcam',

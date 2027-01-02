@@ -13,6 +13,8 @@ import {
   Github,
 } from 'lucide-react';
 import { Reveal } from '../animations/Reveal';
+import { SpotlightCard } from '../animations/SpotlightCard';
+import { MagneticButton } from '../animations/MagneticButton';
 import { SectionHeading } from '../ui/SectionHeading';
 import { TrainTrackLogo } from '../brand/TrainTrackLogo';
 import { FalkenbeastLabsBrand } from '../brand/FalkenbeastLabsBrand';
@@ -95,7 +97,11 @@ export const ProjectsSection: React.FC = () => {
         {/* Flagship Main Project: TrainTrack */}
         {mainProject ? (
           <Reveal className="mt-12" delay={0.08}>
-            <article className="glass-surface-strong group relative overflow-hidden rounded-3xl border-[#C8102E]/28 p-6 transition-all duration-300 hover:border-[#C8102E]/58 sm:p-8 lg:p-10">
+            <SpotlightCard tilt maxTilt={1.8} className="rounded-3xl">
+              <article
+                data-cursor="card"
+                className="glass-surface-strong corner-ticks group relative overflow-hidden rounded-3xl border-[#C8102E]/32 p-6 transition-all duration-300 hover:border-[#C8102E]/62 sm:p-8 lg:p-10"
+              >
               {/* Signature crimson-to-silver top hairline */}
               <div
                 className="pointer-events-none absolute inset-x-0 top-0 h-[2px] signature-accent-line opacity-95"
@@ -177,20 +183,23 @@ export const ProjectsSection: React.FC = () => {
                   {/* Action buttons */}
                   <div className="mt-8 flex flex-wrap items-center gap-3">
                     {mainProject.primaryLink?.url ? (
-                      <a
-                        href={mainProject.primaryLink.url}
-                        className="group/btn relative inline-flex items-center gap-2 overflow-hidden rounded-xl bg-[#EEEEEE] px-6 py-3 text-sm font-semibold text-[#050505] shadow-[0_12px_28px_-14px_rgba(200,16,46,0.8)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-white"
-                      >
-                        <span
-                          className="pointer-events-none absolute inset-x-0 bottom-0 h-[3px] signature-accent-line"
-                          aria-hidden="true"
-                        />
-                        <span>{mainProject.primaryLink.label}</span>
-                        <ArrowUpRight
-                          className="h-4 w-4 text-[#C8102E] transition-transform group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5"
-                          aria-hidden="true"
-                        />
-                      </a>
+                      <MagneticButton>
+                        <a
+                          href={mainProject.primaryLink.url}
+                          data-cursor="button"
+                          className="group/btn relative inline-flex items-center gap-2 overflow-hidden rounded-xl bg-[#EEEEEE] px-6 py-3 text-sm font-semibold text-[#050505] shadow-[0_12px_28px_-14px_rgba(200,16,46,0.8)] transition-colors duration-200 hover:bg-white"
+                        >
+                          <span
+                            className="pointer-events-none absolute inset-x-0 bottom-0 h-[3px] signature-accent-line"
+                            aria-hidden="true"
+                          />
+                          <span>{mainProject.primaryLink.label}</span>
+                          <ArrowUpRight
+                            className="h-4 w-4 text-[#C8102E] transition-transform group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5"
+                            aria-hidden="true"
+                          />
+                        </a>
+                      </MagneticButton>
                     ) : null}
 
                     {mainProject.repoUrl ? (
@@ -248,7 +257,8 @@ export const ProjectsSection: React.FC = () => {
                   </div>
                 </div>
               </div>
-            </article>
+              </article>
+            </SpotlightCard>
           </Reveal>
         ) : null}
 
@@ -259,9 +269,11 @@ export const ProjectsSection: React.FC = () => {
               const accent = accentClasses(project.accent);
               return (
                 <Reveal key={project.id} delay={0.06 * (index + 1)}>
-                  <article
-                    className={`glass-surface-strong group relative flex h-full flex-col justify-between overflow-hidden rounded-2xl p-6 transition-all duration-200 hover:-translate-y-0.5 sm:p-7 ${accent.hover}`}
-                  >
+                  <SpotlightCard tilt maxTilt={3} className="h-full rounded-2xl">
+                    <article
+                      data-cursor="card"
+                      className={`glass-surface-strong group relative flex h-full flex-col justify-between overflow-hidden rounded-2xl p-6 transition-all duration-200 sm:p-7 ${accent.hover}`}
+                    >
                     <div
                       className={`pointer-events-none absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r ${accent.line}`}
                       aria-hidden="true"
@@ -377,7 +389,8 @@ export const ProjectsSection: React.FC = () => {
                         ) : null}
                       </div>
                     </div>
-                  </article>
+                    </article>
+                  </SpotlightCard>
                 </Reveal>
               );
             })}
