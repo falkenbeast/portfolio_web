@@ -27,34 +27,34 @@ export const ContactSection: React.FC = () => {
     >
       <div className="relative z-10 mx-auto max-w-4xl">
         <Reveal>
-          <div className="glass-surface-strong relative overflow-hidden rounded-3xl p-7 text-center sm:p-12 lg:p-14">
+          <div className="glass-surface-strong relative overflow-hidden rounded-3xl border-[#C8102E]/24 p-7 text-center sm:p-12 lg:p-14">
             <div
-              className="pointer-events-none absolute inset-x-0 top-0 h-[2px] signature-accent-line opacity-85"
+              className="pointer-events-none absolute inset-x-0 top-0 h-[2px] signature-accent-line opacity-95"
               aria-hidden="true"
             />
             <div
-              className="pointer-events-none absolute -bottom-24 left-1/2 h-56 w-[70%] -translate-x-1/2 rounded-full opacity-16 blur-3xl"
+              className="pointer-events-none absolute -bottom-24 left-1/2 h-56 w-[70%] -translate-x-1/2 rounded-full opacity-35 blur-3xl"
               style={{
                 background:
-                  'linear-gradient(90deg, #00D9FF 0%, #168BFF 40%, #FF2B72 100%)',
+                  'linear-gradient(90deg, #580016 0%, #C8102E 50%, #580016 100%)',
               }}
               aria-hidden="true"
             />
 
             <div className="relative z-10">
-              <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-[#F5F7FF]/12 bg-[#050711]/80 px-4 py-1.5 text-xs font-medium text-[#DCE3F5] font-mono-tech">
-                <span className="h-1.5 w-1.5 rounded-full bg-[#00D9FF]" aria-hidden="true" />
+              <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-[#C8C8C8]/14 bg-[#070707] px-4 py-1.5 text-xs font-medium text-[#EEEEEE] font-mono-tech">
+                <span className="h-1.5 w-1.5 rounded-full bg-[#FF3030]" aria-hidden="true" />
                 <span>05 · Get In Touch</span>
               </div>
 
               <h2
                 id="contact-heading"
-                className="mx-auto max-w-2xl text-2xl font-bold leading-snug tracking-tight text-[#F5F7FF] sm:text-4xl"
+                className="mx-auto max-w-2xl text-2xl font-bold leading-snug tracking-tight text-[#EEEEEE] sm:text-4xl"
               >
                 {SITE_CONFIG.contactPrompt}
               </h2>
 
-              <p className="mx-auto mt-4 max-w-xl text-sm leading-relaxed text-[#A8B2CF] sm:text-[15px]">
+              <p className="mx-auto mt-4 max-w-xl text-sm leading-relaxed text-[#B2B2B2] sm:text-[15px]">
                 Open to freelance opportunities, internships, software development roles,
                 collaborations and interesting technical projects.
               </p>
@@ -63,13 +63,13 @@ export const ContactSection: React.FC = () => {
               <div className="mt-8 flex flex-col items-stretch justify-center gap-3 sm:flex-row sm:items-center">
                 <a
                   href={`mailto:${SITE_CONFIG.email}`}
-                  className="group relative inline-flex items-center justify-center gap-2.5 overflow-hidden rounded-xl bg-[#F5F7FF] px-6 py-3.5 text-sm font-semibold text-[#050711] shadow-[0_0_26px_-10px_rgba(0,217,255,0.5)] transition-transform duration-200 hover:-translate-y-0.5"
+                  className="group relative inline-flex items-center justify-center gap-2.5 overflow-hidden rounded-xl bg-[#EEEEEE] px-6 py-3.5 text-sm font-semibold text-[#050505] shadow-[0_12px_28px_-14px_rgba(200,16,46,0.75)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-white"
                 >
                   <span
                     className="pointer-events-none absolute inset-x-0 bottom-0 h-[3px] signature-accent-line"
                     aria-hidden="true"
                   />
-                  <Mail className="h-4 w-4" aria-hidden="true" />
+                  <Mail className="h-4 w-4 text-[#C8102E]" aria-hidden="true" />
                   <span>{SITE_CONFIG.email}</span>
                 </a>
 
@@ -77,16 +77,16 @@ export const ContactSection: React.FC = () => {
                   type="button"
                   onClick={handleCopyEmail}
                   aria-label="Copy email address"
-                  className="inline-flex items-center justify-center gap-2 rounded-xl border border-[#F5F7FF]/16 bg-[#050711]/75 px-5 py-3.5 text-sm font-medium text-[#F5F7FF] transition-colors hover:border-[#00D9FF]/45 hover:bg-[#00D9FF]/10"
+                  className="inline-flex items-center justify-center gap-2 rounded-xl border border-[#C8C8C8]/18 bg-[#171717] px-5 py-3.5 text-sm font-medium text-[#EEEEEE] transition-colors hover:border-[#C8102E]/60 hover:bg-[#580016]/35"
                 >
                   {copied ? (
                     <>
-                      <Check className="h-4 w-4 text-[#00D9FF]" aria-hidden="true" />
+                      <Check className="h-4 w-4 text-[#FF3030]" aria-hidden="true" />
                       <span>Copied</span>
                     </>
                   ) : (
                     <>
-                      <Copy className="h-4 w-4 text-[#A8B2CF]" aria-hidden="true" />
+                      <Copy className="h-4 w-4 text-[#C8C8C8]" aria-hidden="true" />
                       <span>Copy Email</span>
                     </>
                   )}
@@ -95,25 +95,25 @@ export const ContactSection: React.FC = () => {
 
               {/* Verified social profile links */}
               {socialLinks.length > 0 ? (
-                <div className="mt-8 flex flex-wrap items-center justify-center gap-3 border-t border-[#F5F7FF]/10 pt-7">
+                <div className="mt-8 flex flex-wrap items-center justify-center gap-3 border-t border-[#C8C8C8]/10 pt-7">
                   {socialLinks.map((link) => (
                     <a
                       key={link.id}
                       href={link.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 rounded-xl border border-[#F5F7FF]/12 bg-[#050711]/70 px-4 py-2.5 text-sm font-medium text-[#C7CFE6] transition-colors hover:border-[#00D9FF]/40 hover:text-[#F5F7FF]"
+                      className="inline-flex items-center gap-2 rounded-xl border border-[#C8C8C8]/14 bg-[#070707] px-4 py-2.5 text-sm font-medium text-[#C8C8C8] transition-colors hover:border-[#C8102E]/55 hover:text-[#EEEEEE]"
                     >
                       <SocialIcon id={link.id} className="h-4 w-4" />
                       <span>{link.label}</span>
-                      <ArrowUpRight className="h-3.5 w-3.5 text-[#7682A4]" aria-hidden="true" />
+                      <ArrowUpRight className="h-3.5 w-3.5 text-[#8A8A8A]" aria-hidden="true" />
                     </a>
                   ))}
                 </div>
               ) : null}
 
-              <div className="mt-7 flex items-center justify-center gap-2 text-xs text-[#8F9BBF]">
-                <MapPin className="h-3.5 w-3.5 text-[#FF2B72]" aria-hidden="true" />
+              <div className="mt-7 flex items-center justify-center gap-2 text-xs text-[#9A9A9A]">
+                <MapPin className="h-3.5 w-3.5 text-[#C8102E]" aria-hidden="true" />
                 <span>{SITE_CONFIG.location} · IST (UTC+05:30)</span>
               </div>
             </div>

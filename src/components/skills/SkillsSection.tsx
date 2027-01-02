@@ -49,27 +49,40 @@ function CategoryIcon({
 
 function accentColorClass(accent: SkillCategory['accent']): string {
   switch (accent) {
-    case 'cyan':
-      return 'text-[#00D9FF]';
-    case 'blue':
-      return 'text-[#168BFF]';
-    case 'magenta':
-      return 'text-[#FF2B72]';
+    case 'crimson':
+      return 'text-[#C8102E]';
+    case 'signal':
+      return 'text-[#FF3030]';
+    case 'silver':
+      return 'text-[#C8C8C8]';
     case 'white':
-      return 'text-[#F5F7FF]';
+      return 'text-[#EEEEEE]';
+  }
+}
+
+function accentDotClass(accent: SkillCategory['accent']): string {
+  switch (accent) {
+    case 'crimson':
+      return 'bg-[#C8102E]';
+    case 'signal':
+      return 'bg-[#FF3030]';
+    case 'silver':
+      return 'bg-[#C8C8C8]';
+    case 'white':
+      return 'bg-[#EEEEEE]';
   }
 }
 
 function accentBorderClass(accent: SkillCategory['accent']): string {
   switch (accent) {
-    case 'cyan':
-      return 'hover:border-[#00D9FF]/35';
-    case 'blue':
-      return 'hover:border-[#168BFF]/35';
-    case 'magenta':
-      return 'hover:border-[#FF2B72]/35';
+    case 'crimson':
+      return 'hover:border-[#C8102E]/48';
+    case 'signal':
+      return 'hover:border-[#FF3030]/42';
+    case 'silver':
+      return 'hover:border-[#C8C8C8]/30';
     case 'white':
-      return 'hover:border-[#F5F7FF]/28';
+      return 'hover:border-[#EEEEEE]/32';
   }
 }
 
@@ -95,7 +108,7 @@ export const SkillsSection: React.FC = () => {
               <SectionHeading
                 eyebrow="03 · Technical Stack"
                 title="Tools, languages and foundations I build with."
-                accent="cyan"
+                accent="crimson"
                 description="Organized by engineering domain—no arbitrary rating bars, just the technologies I actively work with and explore."
               />
             </div>
@@ -106,8 +119,8 @@ export const SkillsSection: React.FC = () => {
               aria-pressed={selected === 'all'}
               className={`inline-flex shrink-0 items-center justify-center gap-2 self-start rounded-xl border px-4 py-2.5 text-xs font-medium backdrop-blur-md transition-colors sm:self-auto ${
                 selected === 'all'
-                  ? 'border-[#00D9FF]/45 bg-[#00D9FF]/12 text-[#F5F7FF]'
-                  : 'border-[#F5F7FF]/12 bg-[#0A0E1B]/72 text-[#A8B2CF] hover:border-[#F5F7FF]/24 hover:text-[#F5F7FF]'
+                  ? 'border-[#C8102E]/55 bg-[#C8102E]/15 text-[#EEEEEE]'
+                  : 'border-[#C8C8C8]/14 bg-[#090909] text-[#C8C8C8] hover:border-[#C8102E]/45 hover:text-[#EEEEEE]'
               }`}
             >
               <Grid className="h-3.5 w-3.5" aria-hidden="true" />
@@ -126,22 +139,22 @@ export const SkillsSection: React.FC = () => {
                 >
                   <div className="flex items-center justify-between gap-2">
                     <span
-                      className={`inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[#F5F7FF]/10 bg-[#050711] ${accentColorClass(category.accent)}`}
+                      className={`inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[#C8C8C8]/12 bg-[#070707] ${accentColorClass(category.accent)}`}
                     >
                       <CategoryIcon id={category.id} className="h-4 w-4" />
                     </span>
-                    <span className="text-[11px] text-[#7682A4] font-mono-tech">
+                    <span className="text-[11px] text-[#8A8A8A] font-mono-tech">
                       {String(category.items.length).padStart(2, '0')}
                     </span>
                   </div>
-                  <h3 className="mt-4 text-base font-semibold text-[#F5F7FF]">
+                  <h3 className="mt-4 text-base font-semibold text-[#EEEEEE]">
                     {category.label}
                   </h3>
                   <ul className="mt-3 flex flex-wrap gap-1.5" role="list">
                     {category.items.map((item) => (
                       <li
                         key={item.name}
-                        className="rounded-md border border-[#F5F7FF]/8 bg-[#050711]/85 px-2.5 py-1 text-xs text-[#C7CFE6]"
+                        className="rounded-md border border-[#C8C8C8]/10 bg-[#070707] px-2.5 py-1 text-xs text-[#C8C8C8]"
                       >
                         {item.name}
                       </li>
@@ -171,29 +184,29 @@ export const SkillsSection: React.FC = () => {
                       onClick={() => setSelected(category.id)}
                       className={`relative flex shrink-0 items-center justify-between gap-3 rounded-xl border px-4 py-3 text-left backdrop-blur-md transition-all lg:w-full ${
                         isActive
-                          ? 'border-[#00D9FF]/38 bg-[#0A0E1B]/90 text-[#F5F7FF]'
-                          : 'border-[#F5F7FF]/8 bg-[#050711]/58 text-[#9AA6C6] hover:border-[#F5F7FF]/18 hover:text-[#F5F7FF]'
+                          ? 'border-[#C8102E]/45 bg-[#121212] text-[#EEEEEE]'
+                          : 'border-[#C8C8C8]/10 bg-[#090909]/80 text-[#9A9A9A] hover:border-[#C8C8C8]/22 hover:text-[#EEEEEE]'
                       }`}
                     >
                       {isActive && !prefersReduced ? (
                         <motion.span
                           layoutId="skills-active-bar"
                           transition={{ type: 'spring', stiffness: 420, damping: 34 }}
-                          className="absolute inset-y-2 left-0 w-[3px] rounded-full signature-accent-line"
+                          className="absolute inset-y-2 left-0 w-[3px] rounded-full bg-[#C8102E]"
                           aria-hidden="true"
                         />
                       ) : null}
                       {isActive && prefersReduced ? (
                         <span
-                          className="absolute inset-y-2 left-0 w-[3px] rounded-full signature-accent-line"
+                          className="absolute inset-y-2 left-0 w-[3px] rounded-full bg-[#C8102E]"
                           aria-hidden="true"
                         />
                       ) : null}
 
                       <span className="flex items-center gap-3">
                         <span
-                          className={`inline-flex h-8 w-8 items-center justify-center rounded-lg border border-[#F5F7FF]/10 bg-[#050711] ${
-                            isActive ? accentColorClass(category.accent) : 'text-[#7682A4]'
+                          className={`inline-flex h-8 w-8 items-center justify-center rounded-lg border border-[#C8C8C8]/10 bg-[#070707] ${
+                            isActive ? accentColorClass(category.accent) : 'text-[#8A8A8A]'
                           }`}
                         >
                           <CategoryIcon id={category.id} className="h-4 w-4" />
@@ -203,7 +216,7 @@ export const SkillsSection: React.FC = () => {
                         </span>
                       </span>
 
-                      <span className="hidden text-xs text-[#7682A4] font-mono-tech lg:inline">
+                      <span className="hidden text-xs text-[#8A8A8A] font-mono-tech lg:inline">
                         {String(category.items.length).padStart(2, '0')}
                       </span>
                     </button>
@@ -227,18 +240,18 @@ export const SkillsSection: React.FC = () => {
                       className="glass-surface-strong flex h-full flex-col justify-between rounded-2xl p-6 sm:p-8"
                     >
                       <div>
-                        <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#F5F7FF]/10 pb-5">
+                        <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#C8C8C8]/10 pb-5">
                           <div className="flex items-center gap-3.5">
                             <span
-                              className={`inline-flex h-11 w-11 items-center justify-center rounded-xl border border-[#F5F7FF]/12 bg-[#050711] ${accentColorClass(activeCategory.accent)}`}
+                              className={`inline-flex h-11 w-11 items-center justify-center rounded-xl border border-[#C8C8C8]/14 bg-[#070707] ${accentColorClass(activeCategory.accent)}`}
                             >
                               <CategoryIcon id={activeCategory.id} className="h-5 w-5" />
                             </span>
                             <div>
-                              <h3 className="text-xl font-semibold text-[#F5F7FF] sm:text-2xl">
+                              <h3 className="text-xl font-semibold text-[#EEEEEE] sm:text-2xl">
                                 {activeCategory.label}
                               </h3>
-                              <p className="mt-1 text-sm text-[#95A1C3]">
+                              <p className="mt-1 text-sm text-[#9A9A9A]">
                                 {activeCategory.summary}
                               </p>
                             </div>
@@ -249,27 +262,19 @@ export const SkillsSection: React.FC = () => {
                           {activeCategory.items.map((item) => (
                             <div
                               key={item.name}
-                              className={`group rounded-xl border border-[#F5F7FF]/8 bg-[#050711]/78 p-4 transition-all duration-200 hover:-translate-y-0.5 ${accentBorderClass(activeCategory.accent)}`}
+                              className={`group rounded-xl border border-[#C8C8C8]/10 bg-[#070707] p-4 transition-all duration-200 hover:-translate-y-0.5 ${accentBorderClass(activeCategory.accent)}`}
                             >
                               <div className="flex items-center justify-between gap-2">
-                                <span className="text-[15px] font-semibold text-[#F5F7FF]">
+                                <span className="text-[15px] font-semibold text-[#EEEEEE]">
                                   {item.name}
                                 </span>
                                 <span
-                                  className={`h-1.5 w-1.5 rounded-full opacity-75 ${
-                                    activeCategory.accent === 'magenta'
-                                      ? 'bg-[#FF2B72]'
-                                      : activeCategory.accent === 'blue'
-                                        ? 'bg-[#168BFF]'
-                                        : activeCategory.accent === 'white'
-                                          ? 'bg-[#F5F7FF]'
-                                          : 'bg-[#00D9FF]'
-                                  }`}
+                                  className={`h-1.5 w-1.5 rounded-full opacity-80 ${accentDotClass(activeCategory.accent)}`}
                                   aria-hidden="true"
                                 />
                               </div>
                               {item.detail ? (
-                                <p className="mt-1.5 text-xs leading-relaxed text-[#8F9BBF]">
+                                <p className="mt-1.5 text-xs leading-relaxed text-[#9A9A9A]">
                                   {item.detail}
                                 </p>
                               ) : null}
@@ -278,7 +283,7 @@ export const SkillsSection: React.FC = () => {
                         </div>
                       </div>
 
-                      <div className="mt-8 flex flex-wrap items-center justify-between gap-2 border-t border-[#F5F7FF]/8 pt-4 text-xs text-[#7682A4] font-mono-tech">
+                      <div className="mt-8 flex flex-wrap items-center justify-between gap-2 border-t border-[#C8C8C8]/10 pt-4 text-xs text-[#8A8A8A] font-mono-tech">
                         <span>domain://{activeCategory.id}</span>
                         <span>{activeCategory.items.length} entries</span>
                       </div>

@@ -51,28 +51,28 @@ export const Navbar: React.FC = () => {
         aria-label="Primary navigation"
         className={`mx-auto flex max-w-6xl items-center justify-between rounded-2xl px-4 py-2.5 transition-all duration-300 sm:px-5 ${
           scrolled
-            ? 'glass-surface-strong shadow-[0_14px_40px_-16px_rgba(0,0,0,0.8)]'
+            ? 'glass-surface-strong border-[#C8C8C8]/14 shadow-[0_18px_48px_-20px_rgba(0,0,0,0.92)]'
             : 'border border-transparent bg-transparent'
         }`}
       >
         {/* Minimal brand monogram */}
         <a
           href="#home"
-          className="group inline-flex items-center gap-2.5 rounded-lg py-1 pr-2 text-[#F5F7FF] transition-opacity hover:opacity-90"
+          className="group inline-flex items-center gap-3 rounded-lg py-1 pr-2 text-[#EEEEEE] transition-opacity hover:opacity-90"
           aria-label={`${SITE_CONFIG.name} — Back to top`}
         >
-          <span className="relative flex h-9 w-9 items-center justify-center rounded-xl border border-[#F5F7FF]/14 bg-[#0A0E1B]/90 text-xs font-bold tracking-wider text-[#F5F7FF] font-mono-tech">
+          <span className="relative flex h-9 w-9 items-center justify-center rounded-xl border border-[#C8C8C8]/16 bg-[#090909] text-xs font-bold tracking-[0.12em] text-[#EEEEEE] font-mono-tech transition-colors group-hover:border-[#C8102E]/60">
             <span
-              className="pointer-events-none absolute inset-x-1.5 bottom-0 h-[1.5px] rounded-full signature-accent-line opacity-85"
+              className="pointer-events-none absolute inset-x-1.5 bottom-0 h-[2px] rounded-full bg-[#C8102E]"
               aria-hidden="true"
             />
             {SITE_CONFIG.monogram}
           </span>
           <span className="hidden flex-col leading-tight sm:flex">
-            <span className="text-sm font-semibold tracking-tight text-[#F5F7FF]">
+            <span className="text-sm font-semibold tracking-tight text-[#EEEEEE]">
               {SITE_CONFIG.alias}
             </span>
-            <span className="text-[11px] text-[#7682A4] font-mono-tech">falkenbeast.in</span>
+            <span className="text-[11px] text-[#8A8A8A] font-mono-tech">falkenbeast.in</span>
           </span>
         </a>
 
@@ -87,21 +87,21 @@ export const Navbar: React.FC = () => {
                   aria-current={isActive ? 'true' : undefined}
                   className={`relative rounded-xl px-4 py-2 text-sm font-medium transition-colors ${
                     isActive
-                      ? 'text-[#F5F7FF]'
-                      : 'text-[#A8B2CF] hover:text-[#F5F7FF]'
+                      ? 'text-[#EEEEEE]'
+                      : 'text-[#A8A8A8] hover:text-[#EEEEEE]'
                   }`}
                 >
                   {isActive ? (
                     prefersReduced ? (
                       <span
-                        className="absolute inset-0 -z-10 rounded-xl border border-[#00D9FF]/30 bg-[#00D9FF]/10"
+                        className="absolute inset-0 -z-10 rounded-xl border border-[#C8102E]/45 bg-[#C8102E]/12"
                         aria-hidden="true"
                       />
                     ) : (
                       <motion.span
                         layoutId="nav-active-pill"
                         transition={{ type: 'spring', stiffness: 420, damping: 34 }}
-                        className="absolute inset-0 -z-10 rounded-xl border border-[#00D9FF]/28 bg-gradient-to-r from-[#00D9FF]/12 via-[#168BFF]/10 to-[#FF2B72]/10"
+                        className="absolute inset-0 -z-10 rounded-xl border border-[#C8102E]/45 bg-gradient-to-r from-[#580016]/55 via-[#C8102E]/18 to-[#171717]/40"
                         aria-hidden="true"
                       />
                     )
@@ -117,7 +117,7 @@ export const Navbar: React.FC = () => {
         <div className="flex items-center gap-2">
           <a
             href="#contact"
-            className="hidden rounded-xl border border-[#F5F7FF]/12 bg-[#F5F7FF]/[0.04] px-3.5 py-2 text-xs font-medium text-[#F5F7FF] transition-colors hover:border-[#00D9FF]/40 hover:bg-[#00D9FF]/10 md:inline-flex"
+            className="hidden rounded-xl border border-[#C8102E]/45 bg-[#C8102E]/12 px-4 py-2 text-xs font-semibold tracking-wide text-[#EEEEEE] transition-all duration-200 hover:border-[#FF3030]/75 hover:bg-[#C8102E] md:inline-flex"
           >
             Let&apos;s Talk
           </a>
@@ -128,7 +128,7 @@ export const Navbar: React.FC = () => {
             aria-expanded={mobileOpen}
             aria-controls="mobile-navigation"
             aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
-            className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-[#F5F7FF]/12 bg-[#0A0E1B]/85 text-[#F5F7FF] transition-colors hover:border-[#00D9FF]/40 md:hidden"
+            className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-[#C8C8C8]/16 bg-[#090909] text-[#EEEEEE] transition-colors hover:border-[#C8102E]/60 md:hidden"
           >
             {mobileOpen ? (
               <X className="h-5 w-5" aria-hidden="true" />
@@ -161,14 +161,14 @@ export const Navbar: React.FC = () => {
                       aria-current={isActive ? 'true' : undefined}
                       className={`flex items-center justify-between rounded-xl px-4 py-3 text-sm font-medium transition-colors ${
                         isActive
-                          ? 'border border-[#00D9FF]/28 bg-[#00D9FF]/10 text-[#F5F7FF]'
-                          : 'text-[#A8B2CF] hover:bg-[#F5F7FF]/[0.04] hover:text-[#F5F7FF]'
+                          ? 'border border-[#C8102E]/45 bg-[#C8102E]/14 text-[#EEEEEE]'
+                          : 'text-[#C8C8C8] hover:bg-[#171717] hover:text-[#EEEEEE]'
                       }`}
                     >
                       <span>{item.label}</span>
                       {isActive ? (
                         <span
-                          className="h-1.5 w-1.5 rounded-full bg-[#00D9FF]"
+                          className="h-1.5 w-1.5 rounded-full bg-[#FF3030]"
                           aria-hidden="true"
                         />
                       ) : null}

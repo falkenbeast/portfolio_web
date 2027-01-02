@@ -1,19 +1,31 @@
 @import "tailwindcss";
+@source not "../../dist";
 
 :root {
-  --bg-primary: #050711;
-  --bg-secondary: #0a0e1b;
-  --surface-glass: rgba(10, 14, 27, 0.72);
-  --surface-elevated: rgba(14, 20, 38, 0.8);
-  --border-subtle: rgba(245, 247, 255, 0.08);
-  --border-strong: rgba(245, 247, 255, 0.16);
-  --accent-cyan: #00d9ff;
-  --accent-blue: #168bff;
-  --accent-white: #f5f7ff;
-  --accent-magenta: #ff2b72;
-  --text-primary: #f5f7ff;
-  --text-secondary: #a8b2cf;
-  --text-muted: #7682a4;
+  /* Falkenbeast Digital Ecosystem — Official Obsidian & Crimson Palette */
+  --fb-obsidian: #090909;
+  --fb-deep-black: #050505;
+  --fb-crimson: #c8102e;
+  --fb-signal-red: #ff3030;
+  --fb-burgundy: #580016;
+  --fb-graphite: #171717;
+  --fb-silver: #c8c8c8;
+  --fb-off-white: #eeeeee;
+
+  /* Semantic tokens */
+  --bg-primary: var(--fb-deep-black);
+  --bg-secondary: var(--fb-obsidian);
+  --surface-glass: rgba(14, 14, 14, 0.78);
+  --surface-elevated: rgba(18, 18, 18, 0.9);
+  --border-subtle: rgba(200, 200, 200, 0.09);
+  --border-strong: rgba(200, 200, 200, 0.16);
+  --border-crimson: rgba(200, 16, 46, 0.38);
+  --accent-crimson: var(--fb-crimson);
+  --accent-signal: var(--fb-signal-red);
+  --accent-burgundy: var(--fb-burgundy);
+  --text-primary: var(--fb-off-white);
+  --text-secondary: var(--fb-silver);
+  --text-muted: #8a8a8a;
   --font-display: 'Space Grotesk', 'Inter', system-ui, -apple-system, sans-serif;
   --font-body: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
@@ -41,7 +53,7 @@
   h3,
   h4 {
     font-family: var(--font-display);
-    letter-spacing: -0.02em;
+    letter-spacing: -0.025em;
   }
 
   code,
@@ -56,57 +68,67 @@
   }
 
   :focus-visible {
-    outline: 2px solid var(--accent-cyan);
+    outline: 2px solid var(--accent-signal);
     outline-offset: 3px;
     border-radius: 6px;
   }
 }
 
-/* Restrained signature utilities */
+/* Signature Falkenbeast accent utilities */
 .signature-gradient-text {
-  background: linear-gradient(96deg, #00d9ff 0%, #f5f7ff 48%, #ff2b72 100%);
+  background: linear-gradient(96deg, #eeeeee 0%, #c8c8c8 30%, #ff3030 74%, #c8102e 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
 }
 
 .signature-accent-line {
-  background: linear-gradient(90deg, #00d9ff 0%, #168bff 34%, #f5f7ff 52%, #ff2b72 100%);
+  background: linear-gradient(90deg, #580016 0%, #c8102e 38%, #ff3030 72%, #eeeeee 100%);
 }
 
+.crimson-rule {
+  background: linear-gradient(90deg, #c8102e 0%, #ff3030 50%, rgba(200, 16, 46, 0) 100%);
+}
+
+/* Architectural Obsidian & Graphite surfaces */
 .glass-surface {
-  background: var(--surface-glass);
+  background: rgba(12, 12, 12, 0.78);
   border: 1px solid var(--border-subtle);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
 }
 
 .glass-surface-strong {
-  background: rgba(8, 12, 24, 0.86);
+  background: linear-gradient(
+    180deg,
+    rgba(20, 20, 20, 0.9) 0%,
+    rgba(10, 10, 10, 0.94) 100%
+  );
   border: 1px solid var(--border-strong);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: 0 24px 60px -36px rgba(0, 0, 0, 0.95);
 }
 
 .glass-card {
   background: linear-gradient(
     180deg,
-    rgba(13, 18, 34, 0.78) 0%,
-    rgba(8, 11, 22, 0.88) 100%
+    rgba(23, 23, 23, 0.72) 0%,
+    rgba(10, 10, 10, 0.92) 100%
   );
-  border: 1px solid rgba(245, 247, 255, 0.08);
-  transition: border-color 240ms ease, transform 240ms ease, box-shadow 240ms ease;
+  border: 1px solid rgba(200, 200, 200, 0.09);
+  transition: border-color 220ms ease, transform 220ms ease, box-shadow 220ms ease;
 }
 
 .glass-card:hover {
-  border-color: rgba(245, 247, 255, 0.16);
+  border-color: rgba(200, 16, 46, 0.36);
 }
 
 .bg-grid-subtle {
   background-image:
-    linear-gradient(to right, rgba(245, 247, 255, 0.028) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(245, 247, 255, 0.028) 1px, transparent 1px);
-  background-size: 64px 64px;
+    linear-gradient(to right, rgba(200, 200, 200, 0.026) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(200, 200, 200, 0.026) 1px, transparent 1px);
+  background-size: 72px 72px;
 }
 
 /* Custom subtle scrollbar */
@@ -115,16 +137,16 @@
 }
 
 ::-webkit-scrollbar-track {
-  background: #050711;
+  background: #050505;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(168, 178, 207, 0.22);
+  background: rgba(200, 200, 200, 0.2);
   border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(0, 217, 255, 0.42);
+  background: rgba(200, 16, 46, 0.62);
 }
 
 /* Subtle hero status pulse */
@@ -135,8 +157,8 @@
     transform: scale(1);
   }
   50% {
-    opacity: 0.45;
-    transform: scale(0.88);
+    opacity: 0.4;
+    transform: scale(0.84);
   }
 }
 
@@ -151,8 +173,8 @@
   left: 12px;
   z-index: 100;
   padding: 10px 16px;
-  background: #00d9ff;
-  color: #050711;
+  background: #c8102e;
+  color: #eeeeee;
   font-weight: 600;
   font-size: 14px;
   border-radius: 8px;

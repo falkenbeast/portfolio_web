@@ -13,7 +13,7 @@ import { Footer } from '../components/footer/Footer';
 
 export const HomePage: React.FC = () => {
   return (
-    <div className="relative min-h-screen bg-[#050711] text-[#F5F7FF]">
+    <div className="relative min-h-screen bg-[#050505] text-[#EEEEEE]">
       {/* Single continuous scroll-driven canvas journey */}
       <ScrollWaveJourney />
 
@@ -26,11 +26,11 @@ export const HomePage: React.FC = () => {
         <HeroSection />
         <SectionTransition accent="gradient" />
         <AboutSection />
-        <SectionTransition accent="cyan" />
+        <SectionTransition accent="crimson" />
         <FalkenbeastLabsSection />
         <SectionTransition accent="gradient" />
         <SkillsSection />
-        <SectionTransition accent="magenta" />
+        <SectionTransition accent="crimson" />
         <ProjectsSection />
         <SectionTransition accent="gradient" />
         <ContactSection />

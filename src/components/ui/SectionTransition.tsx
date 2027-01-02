@@ -4,7 +4,7 @@ import { usePrefersReducedMotion } from '../../hooks/usePrefersReducedMotion';
 
 interface SectionTransitionProps {
   /** Subtle accent color for the scroll-linked transition beam */
-  accent?: 'cyan' | 'magenta' | 'gradient';
+  accent?: 'crimson' | 'silver' | 'gradient';
 }
 
 /**
@@ -23,17 +23,17 @@ export const SectionTransition: React.FC<SectionTransitionProps> = ({
   const x = useTransform(scrollYProgress, [0, 1], ['-35%', '135%']);
 
   const beamStyle =
-    accent === 'cyan'
-      ? 'linear-gradient(90deg, rgba(0,217,255,0) 0%, rgba(0,217,255,0.8) 50%, rgba(0,217,255,0) 100%)'
-      : accent === 'magenta'
-        ? 'linear-gradient(90deg, rgba(255,43,114,0) 0%, rgba(255,43,114,0.8) 50%, rgba(255,43,114,0) 100%)'
-        : 'linear-gradient(90deg, rgba(0,217,255,0) 0%, rgba(0,217,255,0.8) 28%, rgba(245,247,255,0.85) 50%, rgba(255,43,114,0.8) 72%, rgba(255,43,114,0) 100%)';
+    accent === 'crimson'
+      ? 'linear-gradient(90deg, rgba(200,16,46,0) 0%, rgba(200,16,46,0.9) 50%, rgba(200,16,46,0) 100%)'
+      : accent === 'silver'
+        ? 'linear-gradient(90deg, rgba(200,200,200,0) 0%, rgba(200,200,200,0.65) 50%, rgba(200,200,200,0) 100%)'
+        : 'linear-gradient(90deg, rgba(88,0,22,0) 0%, rgba(200,16,46,0.85) 35%, rgba(255,48,48,0.8) 54%, rgba(238,238,238,0.75) 75%, rgba(238,238,238,0) 100%)';
 
   return (
     <div
       ref={ref}
       aria-hidden="true"
-      className="relative z-10 mx-auto h-px max-w-6xl overflow-hidden bg-[#F5F7FF]/[0.07]"
+      className="relative z-10 mx-auto h-px max-w-6xl overflow-hidden bg-[#C8C8C8]/[0.09]"
     >
       {!prefersReduced ? (
         <motion.div

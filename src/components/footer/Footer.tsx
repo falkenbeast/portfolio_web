@@ -10,36 +10,40 @@ export const Footer: React.FC = () => {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="relative z-10 border-t border-[#F5F7FF]/10 bg-[#050711]/88 px-4 py-12 backdrop-blur-md sm:px-8">
+    <footer className="relative z-10 border-t border-[#C8C8C8]/12 bg-[#050505]/95 px-4 py-12 backdrop-blur-md sm:px-8">
       <div className="mx-auto max-w-6xl">
         <div className="flex flex-col justify-between gap-8 md:flex-row md:items-start">
           {/* Developer identity + understated Falkenbeast Labs wordmark */}
           <div className="max-w-sm">
             <div className="flex items-center gap-2.5">
-              <span className="relative flex h-8 w-8 items-center justify-center rounded-lg border border-[#F5F7FF]/12 bg-[#0A0E1B] text-[11px] font-bold text-[#F5F7FF] font-mono-tech">
+              <span className="relative flex h-8 w-8 items-center justify-center rounded-lg border border-[#C8C8C8]/16 bg-[#090909] text-[11px] font-bold text-[#EEEEEE] font-mono-tech">
+                <span
+                  className="pointer-events-none absolute inset-x-1.5 bottom-0 h-[1.5px] rounded-full bg-[#C8102E]"
+                  aria-hidden="true"
+                />
                 {SITE_CONFIG.monogram}
               </span>
               <div>
-                <p className="text-sm font-semibold text-[#F5F7FF]">
+                <p className="text-sm font-semibold text-[#EEEEEE]">
                   {SITE_CONFIG.name}{' '}
-                  <span className="font-normal text-[#8F9BBF]">({SITE_CONFIG.alias})</span>
+                  <span className="font-normal text-[#9A9A9A]">({SITE_CONFIG.alias})</span>
                 </p>
-                <p className="text-xs text-[#7682A4]">{SITE_CONFIG.title}</p>
+                <p className="text-xs text-[#8A8A8A]">{SITE_CONFIG.title}</p>
               </div>
             </div>
 
-            <div className="mt-4 pt-3 border-t border-[#F5F7FF]/[0.06]">
+            <div className="mt-4 border-t border-[#C8C8C8]/[0.08] pt-3">
               <FalkenbeastLabsBrand variant="footer" />
             </div>
           </div>
 
           {/* Quick links */}
-          <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-[#9AA6C6]">
+          <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-[#A8A8A8]">
             {SITE_CONFIG.navItems.map((item) => (
               <a
                 key={item.id}
                 href={item.href}
-                className="transition-colors hover:text-[#F5F7FF]"
+                className="transition-colors hover:text-[#EEEEEE]"
               >
                 {item.label}
               </a>
@@ -55,7 +59,7 @@ export const Footer: React.FC = () => {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label={link.label}
-                className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[#F5F7FF]/10 bg-[#0A0E1B] text-[#A8B2CF] transition-colors hover:border-[#00D9FF]/40 hover:text-[#F5F7FF]"
+                className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[#C8C8C8]/14 bg-[#090909] text-[#C8C8C8] transition-colors hover:border-[#C8102E]/60 hover:text-[#EEEEEE]"
               >
                 <SocialIcon id={link.id} className="h-4 w-4" />
               </a>
@@ -64,21 +68,21 @@ export const Footer: React.FC = () => {
             <a
               href="#home"
               aria-label="Back to top"
-              className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[#F5F7FF]/10 bg-[#0A0E1B] text-[#A8B2CF] transition-colors hover:border-[#00D9FF]/40 hover:text-[#F5F7FF]"
+              className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[#C8C8C8]/14 bg-[#090909] text-[#C8C8C8] transition-colors hover:border-[#C8102E]/60 hover:text-[#EEEEEE]"
             >
               <ArrowUp className="h-4 w-4" aria-hidden="true" />
             </a>
           </div>
         </div>
 
-        <div className="mt-10 flex flex-col items-start justify-between gap-2 border-t border-[#F5F7FF]/8 pt-6 text-xs text-[#7682A4] sm:flex-row sm:items-center">
+        <div className="mt-10 flex flex-col items-start justify-between gap-2 border-t border-[#C8C8C8]/10 pt-6 text-xs text-[#8A8A8A] sm:flex-row sm:items-center">
           <p>
             &copy; {year} {SITE_CONFIG.name}. Built for{' '}
-            <span className="font-mono-tech text-[#9AA6C6]">falkenbeast.in</span>.
+            <span className="font-mono-tech text-[#C8C8C8]">falkenbeast.in</span>.
           </p>
           <a
             href={`mailto:${SITE_CONFIG.email}`}
-            className="font-mono-tech transition-colors hover:text-[#00D9FF]"
+            className="font-mono-tech transition-colors hover:text-[#FF3030]"
           >
             {SITE_CONFIG.email}
           </a>

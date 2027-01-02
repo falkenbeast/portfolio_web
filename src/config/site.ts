@@ -10,6 +10,7 @@ export interface SiteConfig {
   alias: string;
   monogram: string;
   title: string;
+  heroRole: string;
   studio: string;
   studioTagline: string;
   location: string;
@@ -46,6 +47,7 @@ export const SITE_CONFIG: SiteConfig = {
   alias: 'Falkenbeast',
   monogram: 'AS',
   title: 'Software Developer Engineer',
+  heroRole: 'Software Developer | Building Falkenbeast Labs',
   studio: 'Falkenbeast Labs',
   studioTagline: 'Independent digital products studio',
   location: 'Lucknow, India',

@@ -61,7 +61,7 @@ export const FalkenbeastLabsBrand: React.FC<FalkenbeastLabsBrandProps> = ({
   // inline affiliation badge for project cards / modals
   return (
     <span
-      className={`inline-flex items-center gap-2 rounded-full border border-[#F5F7FF]/12 bg-[#0A0E1B]/90 px-3 py-1 text-xs font-medium text-[#DCE3F5] ${className}`}
+      className={`inline-flex items-center gap-2 rounded-full border border-[#C8C8C8]/14 bg-[#090909] px-3 py-1 text-xs font-medium text-[#EEEEEE] ${className}`}
     >
       <img
         src={FALKENBEAST_LABS_ASSETS.icon}

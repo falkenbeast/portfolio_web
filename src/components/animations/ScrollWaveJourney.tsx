@@ -76,10 +76,10 @@ export const ScrollWaveJourney: React.FC = () => {
     if (!ctx) return;
 
     const sprites = [
-      createGlowSprite(0, 217, 255, 32), // cyan
-      createGlowSprite(22, 139, 255, 32), // blue
-      createGlowSprite(245, 247, 255, 36), // white
-      createGlowSprite(255, 43, 114, 32), // magenta
+      createGlowSprite(200, 16, 46, 32),   // crimson #C8102E
+      createGlowSprite(88, 0, 22, 32),     // burgundy #580016
+      createGlowSprite(238, 238, 238, 36), // off-white #EEEEEE
+      createGlowSprite(255, 48, 48, 32),   // signal red #FF3030
     ];
 
     let width = 1280;
@@ -257,9 +257,9 @@ export const ScrollWaveJourney: React.FC = () => {
       const x = heroX * wHero + splitX * wSplit + matrixX * wMatrix + netX * wNetwork + horizonX * wHorizon;
       const y = heroY * wHero + splitY * wSplit + matrixY * wMatrix + netY * wNetwork + horizonY * wHorizon;
 
-      // Keep background calm behind text-dense middle sections while shining brightly in hero & contact
+      // Keep background calm and architectural behind text-dense middle sections
       const sectionPresence =
-        0.92 * wHero + 0.48 * wSplit + 0.42 * wMatrix + 0.46 * wNetwork + 0.8 * wHorizon;
+        0.74 * wHero + 0.36 * wSplit + 0.32 * wMatrix + 0.36 * wNetwork + 0.62 * wHorizon;
       const centerLuma = Math.exp(-Math.pow((u - 0.5) / 0.16, 2));
       const baseAlpha = (0.14 + rowWeight * 0.4 + centerLuma * 0.28 * (wHero + wHorizon)) *
         (0.32 + envelope * 0.68) *
@@ -294,25 +294,25 @@ export const ScrollWaveJourney: React.FC = () => {
         0,
         width * 0.14,
         height * 0.56 - poolShiftY,
-        width * 0.48,
+        width * 0.5,
       );
-      leftPool.addColorStop(0, `rgba(0, 217, 255, ${(0.125 * glowScale).toFixed(3)})`);
-      leftPool.addColorStop(0.55, `rgba(22, 139, 255, ${(0.04 * glowScale).toFixed(3)})`);
-      leftPool.addColorStop(1, 'rgba(5, 7, 17, 0)');
+      leftPool.addColorStop(0, `rgba(200, 16, 46, ${(0.115 * glowScale).toFixed(3)})`);
+      leftPool.addColorStop(0.55, `rgba(88, 0, 22, ${(0.065 * glowScale).toFixed(3)})`);
+      leftPool.addColorStop(1, 'rgba(5, 5, 5, 0)');
       ctx.fillStyle = leftPool;
       ctx.fillRect(0, 0, width, height);
 
       const rightPool = ctx.createRadialGradient(
         width * lerp(0.86, 0.92, Math.sin(p * Math.PI)),
-        height * 0.52 + poolShiftY,
+        height * 0.48 + poolShiftY,
         0,
         width * 0.86,
-        height * 0.52 + poolShiftY,
-        width * 0.46,
+        height * 0.48 + poolShiftY,
+        width * 0.44,
       );
-      rightPool.addColorStop(0, `rgba(255, 43, 114, ${(0.115 * glowScale).toFixed(3)})`);
-      rightPool.addColorStop(0.55, `rgba(255, 43, 114, ${(0.032 * glowScale).toFixed(3)})`);
-      rightPool.addColorStop(1, 'rgba(5, 7, 17, 0)');
+      rightPool.addColorStop(0, `rgba(88, 0, 22, ${(0.14 * glowScale).toFixed(3)})`);
+      rightPool.addColorStop(0.55, `rgba(200, 200, 200, ${(0.025 * glowScale).toFixed(3)})`);
+      rightPool.addColorStop(1, 'rgba(5, 5, 5, 0)');
       ctx.fillStyle = rightPool;
       ctx.fillRect(0, 0, width, height);
 
@@ -322,11 +322,11 @@ export const ScrollWaveJourney: React.FC = () => {
       // Subtle connecting filaments following the morph across selected rows
       const lineStep = isMobile ? 3 : 3;
       const lineGrad = ctx.createLinearGradient(0, 0, width, 0);
-      lineGrad.addColorStop(0, 'rgba(0, 217, 255, 0)');
-      lineGrad.addColorStop(0.2, `rgba(0, 217, 255, ${(0.11 * glowScale).toFixed(3)})`);
-      lineGrad.addColorStop(0.5, `rgba(245, 247, 255, ${(0.13 * glowScale).toFixed(3)})`);
-      lineGrad.addColorStop(0.8, `rgba(255, 43, 114, ${(0.11 * glowScale).toFixed(3)})`);
-      lineGrad.addColorStop(1, 'rgba(255, 43, 114, 0)');
+      lineGrad.addColorStop(0, 'rgba(88, 0, 22, 0)');
+      lineGrad.addColorStop(0.24, `rgba(200, 16, 46, ${(0.1 * glowScale).toFixed(3)})`);
+      lineGrad.addColorStop(0.52, `rgba(238, 238, 238, ${(0.095 * glowScale).toFixed(3)})`);
+      lineGrad.addColorStop(0.78, `rgba(255, 48, 48, ${(0.085 * glowScale).toFixed(3)})`);
+      lineGrad.addColorStop(1, 'rgba(88, 0, 22, 0)');
 
       ctx.strokeStyle = lineGrad;
       for (let r = 0; r < rows; r += lineStep) {
@@ -346,7 +346,7 @@ export const ScrollWaveJourney: React.FC = () => {
       // Draw vertical technical grid connectors subtly during the Skills matrix stage
       const matrixPresence = smoothstep(0.38, 0.52, p) * (1 - smoothstep(0.62, 0.75, p));
       if (matrixPresence > 0.04) {
-        ctx.strokeStyle = `rgba(0, 217, 255, ${(0.075 * matrixPresence).toFixed(3)})`;
+        ctx.strokeStyle = `rgba(200, 16, 46, ${(0.07 * matrixPresence).toFixed(3)})`;
         ctx.lineWidth = 0.75;
         const colStep = isMobile ? 6 : 6;
         for (let c = 0; c < cols; c += colStep) {
@@ -375,12 +375,12 @@ export const ScrollWaveJourney: React.FC = () => {
           ctx.globalAlpha = Math.min(0.85, pt.alpha * 0.92);
           ctx.fillStyle =
             n.colorPick === 0
-              ? '#00D9FF'
+              ? '#C8102E'
               : n.colorPick === 1
-                ? '#168BFF'
+                ? '#580016'
                 : n.colorPick === 3
-                  ? '#FF2B72'
-                  : '#F5F7FF';
+                  ? '#FF3030'
+                  : '#EEEEEE';
           const core = 1.15;
           ctx.fillRect(pt.x - core * 0.5, pt.y - core * 0.5, core, core);
         }
@@ -493,9 +493,10 @@ export const ScrollWaveJourney: React.FC = () => {
 
   return (
     <div
-      className="pointer-events-none fixed inset-0 z-0 overflow-hidden bg-[#050711]"
+      className="pointer-events-none fixed inset-0 z-0 overflow-hidden bg-[#050505]"
       aria-hidden="true"
     >
+      <div className="bg-grid-subtle pointer-events-none absolute inset-0 opacity-70" />
       <canvas
         ref={canvasRef}
         data-testid="scroll-wave-canvas"
@@ -506,7 +507,7 @@ export const ScrollWaveJourney: React.FC = () => {
         className="pointer-events-none absolute inset-0"
         style={{
           background:
-            'radial-gradient(ellipse 80% 70% at 50% 44%, rgba(5, 7, 17, 0.28) 0%, rgba(5, 7, 17, 0.54) 72%, rgba(5, 7, 17, 0.78) 100%)',
+            'radial-gradient(ellipse 80% 70% at 50% 44%, rgba(5, 5, 5, 0.25) 0%, rgba(5, 5, 5, 0.58) 72%, rgba(5, 5, 5, 0.86) 100%)',
         }}
       />
     </div>

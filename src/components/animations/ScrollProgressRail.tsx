@@ -24,7 +24,7 @@ export const ScrollProgressRail: React.FC = () => {
     <>
       {/* Top gradient progress hairline */}
       <div
-        className="pointer-events-none fixed inset-x-0 top-0 z-[60] h-[2px] bg-[#F5F7FF]/[0.05]"
+        className="pointer-events-none fixed inset-x-0 top-0 z-[60] h-[2px] bg-[#C8C8C8]/[0.06]"
         aria-hidden="true"
       >
         <motion.div
@@ -51,8 +51,8 @@ export const ScrollProgressRail: React.FC = () => {
               <span
                 className={`text-[10px] uppercase tracking-[0.2em] font-mono-tech transition-all duration-200 ${
                   isActive
-                    ? 'translate-x-0 text-[#F5F7FF] opacity-100'
-                    : 'translate-x-1 text-[#7682A4] opacity-0 group-hover:translate-x-0 group-hover:opacity-100'
+                    ? 'translate-x-0 text-[#EEEEEE] opacity-100'
+                    : 'translate-x-1 text-[#8A8A8A] opacity-0 group-hover:translate-x-0 group-hover:opacity-100'
                 }`}
               >
                 0{idx + 1} · {item.label}
@@ -60,8 +60,8 @@ export const ScrollProgressRail: React.FC = () => {
               <span
                 className={`block rounded-full transition-all duration-200 ${
                   isActive
-                    ? 'h-5 w-[3px] signature-accent-line'
-                    : 'h-2 w-[3px] bg-[#F5F7FF]/22 group-hover:bg-[#00D9FF]/70'
+                    ? 'h-5 w-[3px] bg-[#C8102E] shadow-[0_0_12px_rgba(200,16,46,0.65)]'
+                    : 'h-2 w-[3px] bg-[#C8C8C8]/25 group-hover:bg-[#FF3030]/80'
                 }`}
               />
             </a>

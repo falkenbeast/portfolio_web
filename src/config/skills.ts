@@ -18,7 +18,7 @@ export interface SkillCategory {
   label: string;
   shortLabel: string;
   summary: string;
-  accent: 'cyan' | 'blue' | 'magenta' | 'white';
+  accent: 'crimson' | 'signal' | 'silver' | 'white';
   items: readonly SkillItem[];
 }
 
@@ -28,7 +28,7 @@ export const SKILL_CATEGORIES: readonly SkillCategory[] = [
     label: 'Programming Languages',
     shortLabel: 'Languages',
     summary: 'Core languages used across application logic, backend services and problem solving.',
-    accent: 'cyan',
+    accent: 'crimson',
     items: [
       { name: 'Java', detail: 'Object-oriented systems & coursework' },
       { name: 'Kotlin', detail: 'Android & Jetpack Compose apps' },
@@ -41,7 +41,7 @@ export const SKILL_CATEGORIES: readonly SkillCategory[] = [
     label: 'Frontend Development',
     shortLabel: 'Frontend',
     summary: 'Building responsive, accessible interfaces with modern component architectures.',
-    accent: 'blue',
+    accent: 'silver',
     items: [
       { name: 'React.js', detail: 'Interactive web UIs & SPAs' },
       { name: 'HTML', detail: 'Semantic document structure' },
@@ -54,7 +54,7 @@ export const SKILL_CATEGORIES: readonly SkillCategory[] = [
     label: 'Backend Development',
     shortLabel: 'Backend',
     summary: 'Designing clean APIs and service layers that connect data, logic and client apps.',
-    accent: 'magenta',
+    accent: 'signal',
     items: [
       { name: 'FastAPI', detail: 'High-clarity Python REST services' },
       { name: 'Node.js', detail: 'JavaScript server runtime & tooling' },
@@ -66,7 +66,7 @@ export const SKILL_CATEGORIES: readonly SkillCategory[] = [
     label: 'Mobile Development',
     shortLabel: 'Mobile',
     summary: 'Native Android engineering and cross-platform exploration for everyday devices.',
-    accent: 'cyan',
+    accent: 'crimson',
     items: [
       { name: 'Android Development', detail: 'Native app architecture & lifecycle' },
       { name: 'Kotlin', detail: 'Modern Android development' },
@@ -79,7 +79,7 @@ export const SKILL_CATEGORIES: readonly SkillCategory[] = [
     label: 'Databases',
     shortLabel: 'Databases',
     summary: 'Relational modeling and cloud-backed storage suited to web and mobile apps.',
-    accent: 'blue',
+    accent: 'silver',
     items: [
       { name: 'PostgreSQL', detail: 'Relational & geospatial data' },
       { name: 'MySQL', detail: 'Structured SQL databases' },
@@ -106,7 +106,7 @@ export const SKILL_CATEGORIES: readonly SkillCategory[] = [
     label: 'Computer Science Fundamentals',
     shortLabel: 'CS Core',
     summary: 'Foundational concepts that guide reliable software design and reasoning.',
-    accent: 'cyan',
+    accent: 'crimson',
     items: [
       { name: 'Data Structures and Algorithms', detail: 'Core problem-solving foundations' },
       { name: 'Object-Oriented Programming', detail: 'Modular software modeling' },
@@ -119,7 +119,7 @@ export const SKILL_CATEGORIES: readonly SkillCategory[] = [
     label: 'Additional Interests',
     shortLabel: 'Exploring',
     summary: 'Domains I actively experiment with beyond standard application development.',
-    accent: 'magenta',
+    accent: 'signal',
     items: [
       { name: 'Artificial Intelligence Integration', detail: 'Embedding ML/LLM capabilities' },
       { name: 'IoT and Sensor-Based Development', detail: 'Hardware & sensor prototyping' },
