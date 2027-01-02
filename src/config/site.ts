@@ -43,7 +43,7 @@ export interface SiteConfig {
 
 export const SITE_CONFIG: SiteConfig = {
   name: 'Ayush Srivastava',
-  alias: 'Falkenbeast Labs',
+  alias: 'Falkenbeast',
   monogram: 'AS',
   title: 'Software Developer Engineer',
   studio: 'Falkenbeast Labs',

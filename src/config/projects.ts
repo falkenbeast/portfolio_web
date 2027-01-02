@@ -56,7 +56,7 @@ export const PROJECT_DESTINATIONS = {
  * Leave as `null` until verified public repos are provided.
  */
 export const PROJECT_REPOS = {
-  traintrack: null as string | null,
+  traintrack: 'https://github.com/falkenbeast/TrainTrack' as string | null,
   trakacc: null as string | null,
   cervicalCancerDetection: null as string | null,
   autoq: null as string | null,
